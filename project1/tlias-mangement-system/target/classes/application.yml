@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    # 数据库连接四要素
+    url: jdbc:mysql://localhost:3306/tlias
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+
+# 配置Spring事务管理的debug级别日志
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+# 配置MyBatis的日志输出
+mybatis-plus:
+    #用来扫描实体类所在路径,便于在mapper.xml中引入实体的时候 避免写路径的内容
+    type-aliases-package: com.itheima.pojo
+    mapper-locations: classpath:com/itheima/mapper/*Mapper.xml
+    #开启类名或者对象名称的命名规则
+    configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+      map-underscore-to-camel-case: true    # 开启驼峰命名
+    #用来配置id自增策略
+    global-config:
+      db-config:
+        id-type: auto             # 全局id类型为自增长
+        update-strategy: not_null # 更新策略：只更新非空字段
